@@ -9,6 +9,8 @@ services:
     volumes:
       - /root/.m2/repository:/root/.m2/repository
       - /opt/cloudexplorer:/opt/cloudexplorer
+    depends_on:
+      - mariadb
   mc:
     build:
       context: .
@@ -17,8 +19,8 @@ services:
     volumes:
       - /root/.m2/repository:/root/.m2/repository
       - /opt/cloudexplorer:/opt/cloudexplorer
-    # environment:
-    #   - JAVA_OPTS=-Djdk.internal.platform.cgroupfs.disabled=true
+    depends_on:
+      - mariadb
 
   
   gateway:
@@ -29,6 +31,8 @@ services:
     volumes:
       - /root/.m2/repository:/root/.m2/repository
       - /opt/cloudexplorer:/opt/cloudexplorer
+    depends_on:
+      - mariadb
 
   vm:
     build:
@@ -38,7 +42,8 @@ services:
     volumes:
       - /root/.m2/repository:/root/.m2/repository
       - /opt/cloudexplorer:/opt/cloudexplorer
-
+    depends_on:
+      - mariadb
 
   nginx:
     image: nginx:latest
