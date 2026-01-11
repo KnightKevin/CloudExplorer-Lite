@@ -44,15 +44,6 @@ services:
       - /opt/cloudexplorer:/opt/cloudexplorer
     depends_on:
       - mariadb
-
-  nginx:
-    image: nginx:latest
-    network_mode: "host"
-    volumes:
-      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./framework/sdk/frontend/dist:/etc/nginx/www/base
-      - ./services/vm-service/frontend/dist:/etc/nginx/www/vm
-
   
   mariadb:
     # container_name: mariadb
@@ -73,7 +64,23 @@ services:
     network_mode: "host"
     volumes:
       - ./config/redis/redis.conf:/usr/local/etc/redis/redis.conf
-  
+  nginx:
+    image: nginx:1.29.3
+    network_mode: "host"
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./framework/sdk/frontend/dist:/etc/nginx/www/base
+      - ./framework/management-center/frontend/dist:/etc/nginx/www/manage
+      - ./services/vm-service/frontend/dist:/etc/nginx/www/vm
+
+  # nginx:
+  #   image: nginx:1.29.3
+  #   volumes:
+  #     - "./config/nginx.conf:/etc/nginx/nginx.conf"
+  #     - "./config/conf.d:/etc/nginx/conf.d"
+  #     - "./html:/usr/share/nginx/html"
+  #   ports:
+  #     - "80:80"
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.17.26
     network_mode: "host"
